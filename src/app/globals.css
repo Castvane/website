@@ -358,7 +358,7 @@ button:focus-visible {
   color: var(--foreground);
 }
 .roadmap-intro-note {
-  margin: -2rem 0 3.5rem;
+  margin: 1rem 0 3.5rem;
   color: var(--muted);
   font-size: 0.9rem;
 }
