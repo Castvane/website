@@ -47,12 +47,6 @@ export default function SecurityPage() {
           The project will review reports as its capacity allows. No response time, bounty, or
           security guarantee has been established.
         </p>
-        <div className="callout">
-          <p>
-            The expiration date in <a href="/.well-known/security.txt">security.txt</a> must be
-            renewed before it expires. See the repository README for the maintenance procedure.
-          </p>
-        </div>
       </div>
     </div>
   );

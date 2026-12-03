@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Development roadmap",
-  `See the development roadmap for Castvane Core ${site.coreVersion}, including implemented single-node capabilities, ongoing API compatibility work and planned future features.`,
+  `See the roadmap for Castvane Core ${site.coreVersion}, a release candidate with ongoing API, cluster and production validation work.`,
   "/roadmap/",
 );
 
@@ -21,10 +21,10 @@ export default function RoadmapPage() {
       />
       <div className="callout roadmap-release-note" role="note">
         <p>
-          <strong>Current Core package version: {site.coreVersion}.</strong> This package version is
-          in the pushed Core source at this <a href={site.coreSnapshotUrl}>Core source snapshot</a>.
-          It is separate from the legacy API version and does not represent full UI compatibility or
-          production readiness.
+          <strong>Current Core candidate: {site.coreVersion}.</strong> This package version is in
+          the pushed Core source at this <a href={site.coreSnapshotUrl}>source snapshot</a>. It is a
+          release candidate, not an approved stable release; API compatibility, first-party UI
+          acceptance and production validation remain open.
         </p>
       </div>
       <p className="roadmap-intro-note">

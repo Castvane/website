@@ -150,11 +150,12 @@ test("structured data names the project and official organization", async ({ pag
   ).toBeTruthy();
 });
 
-test("roadmap shows Core 0.1.0 and separates completed work from remaining plans", async ({
+test("roadmap shows Core 0.2.0-rc.1 and distinguishes completed from ongoing work", async ({
   page,
 }) => {
   await page.goto("/roadmap/");
-  await expect(page.getByText("Current Core package version: 0.1.0.")).toBeVisible();
+  await expect(page.getByText("Current Core candidate: 0.2.0-rc.1.")).toBeVisible();
+  await expect(page.getByText(/not an approved stable release/i)).toBeVisible();
 
   const processRow = page
     .locator(".roadmap-row")
@@ -169,7 +170,22 @@ test("roadmap shows Core 0.1.0 and separates completed work from remaining plans
   const containerRow = page
     .locator(".roadmap-row")
     .filter({ has: page.getByRole("heading", { name: "Container distribution" }) });
-  await expect(containerRow.locator(".roadmap-status")).toHaveText("Planned");
+  await expect(containerRow.locator(".roadmap-status")).toHaveText("In development");
+
+  const clusterRow = page
+    .locator(".roadmap-row")
+    .filter({ has: page.getByRole("heading", { name: "Clustered and distributed Core" }) });
+  await expect(clusterRow.locator(".roadmap-status")).toHaveText("In development");
+});
+
+test("security page omits the security.txt maintenance notice while the file remains available", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/security/");
+  await expect(page.getByText(/expiration date in security\.txt/i)).toHaveCount(0);
+  const securityTxt = await request.get("/.well-known/security.txt");
+  expect(securityTxt.ok()).toBeTruthy();
 });
 
 test("custom not-found page returns a 404 status", async ({ page }) => {

@@ -13,7 +13,7 @@ export const roadmap: { category: string; items: RoadmapItem[] }[] = [
       {
         title: "Rust API and configuration foundation",
         summary:
-          "Core 0.1.0 includes a Rust API v3 foundation, SQLite-backed configuration, local JWT login and structured logging. The package version does not imply full legacy API compatibility.",
+          "The current Core candidate builds on the Rust API v3 foundation, SQLite-backed configuration, local JWT login and structured logging. Full legacy API compatibility is tracked separately.",
         status: "Completed",
       },
       {
@@ -36,13 +36,13 @@ export const roadmap: { category: string; items: RoadmapItem[] }[] = [
       {
         title: "Ingest and distribution",
         summary:
-          "HLS/DASH delivery, viewer sessions, RTMP/RTMPS and SRT support are implemented. Native transports require the separately installed MediaMTX companion; UI/browser acceptance remains open.",
+          "Disk, memory and S3 delivery, HTTP ranges, HLS/DASH, HTTP-FLV, viewer sessions, aliases, and RTMP/RTMPS/SRT integrations are implemented. Native transports require MediaMTX; live provider and first-party UI acceptance remain open.",
         status: "Completed",
       },
       {
         title: "Transcoding and media processing",
         summary:
-          "FFmpeg jobs can process media and generate HLS/DASH output. Remaining live playout controls and broader client compatibility are still in development.",
+          "FFmpeg jobs and HLS/DASH output are supported. Live playout status, reopening, source switching and keyframe retrieval require Castvane FFmpeg 9.1; error-frame operations and broader acceptance remain open.",
         status: "In development",
       },
     ],
@@ -53,13 +53,19 @@ export const roadmap: { category: string; items: RoadmapItem[] }[] = [
       {
         title: "Legacy API v3 compatibility",
         summary:
-          "Core implements selected configuration, process, media and operations routes. Full parity is not claimed: pinned UI version gates and manual browser acceptance still block complete dashboard compatibility. Castvane is independent and unaffiliated with datarhei.",
+          "The candidate has contract tests, OpenAPI coverage and selected legacy v3 routes. Full parity and first-party UI acceptance remain open; historical third-party UI version gates are not a support claim. Castvane is independent and unaffiliated with datarhei.",
+        status: "In development",
+      },
+      {
+        title: "Authenticated GraphQL API",
+        summary:
+          "An authenticated, bounded GraphQL query surface covers selected discovery, process, report, probe, metrics and log operations. Full reference behavior remains open.",
         status: "In development",
       },
       {
         title: "Authentication and authorization",
         summary:
-          "Local JWT login, managed identities, scoped policies and zone reservations are implemented. Auth0 federation and some legacy IAM forms remain compatibility gaps.",
+          "Local JWT login, managed identities, scoped policies, zones, Auth0 exchange and replicated account administration are implemented. Live Auth0 tenant acceptance and remaining legacy IAM differences are open.",
         status: "In development",
       },
       {
@@ -82,26 +88,32 @@ export const roadmap: { category: string; items: RoadmapItem[] }[] = [
       {
         title: "Container distribution",
         summary:
-          "A supported container image and distribution workflow have not yet been published.",
-        status: "Planned",
+          "Candidate workflows build native packages and Core-only OCI images with verification. Stable tags, registry promotion and a bundled FFmpeg image remain outstanding.",
+        status: "In development",
+      },
+      {
+        title: "Migration and recovery tooling",
+        summary:
+          "Offline migration for supported legacy configuration and state, integrity-checked backup and restore, and a CLI are implemented. Representative operator migrations, rollback and recovery acceptance remain open.",
+        status: "In development",
       },
       {
         title: "Public documentation site",
         summary:
-          "The Core repository now contains README, phase and API documentation. A hosted operator documentation site and broader release/install guidance remain future work.",
+          "The Core repository contains API, deployment, Windows, migration, cluster and release guides. A hosted operator documentation site remains future work.",
         status: "In development",
       },
       {
         title: "Future web interface",
         summary:
-          "A Castvane-managed web interface has not been published; existing Restreamer UI compatibility is tracked separately above.",
+          "A first-party web application has not been published. The Core candidate designates the Castvane UI as the supported UI when it ships; browser acceptance remains pending.",
         status: "Planned",
       },
       {
         title: "Clustered and distributed Core",
         summary:
-          "Consensus, node enrollment, replication, multi-node scheduling and failover remain future work.",
-        status: "Planned",
+          "Opt-in Raft clustering, mTLS membership, quorum-backed state and remote process deployment are implemented. Membership lifecycle, certificate rotation, cross-node workflows, recovery and real multi-host validation remain open.",
+        status: "In development",
       },
     ],
   },
